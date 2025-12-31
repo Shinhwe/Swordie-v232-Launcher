@@ -1,0 +1,156 @@
+﻿<Window x:Class="MapleLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MapleLauncher" Height="654" Width="400" 
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    
+    <Grid>
+        <!-- 渐变背景 -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#2C5F87" Offset="0"/>
+                <GradientStop Color="#4A90E2" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- 主内容卡片 -->
+        <Border Background="#F5FFFFFF" 
+                CornerRadius="15" 
+                Margin="30"
+                Padding="30,35">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" 
+                                  Direction="270" 
+                                  ShadowDepth="5" 
+                                  BlurRadius="15" 
+                                  Opacity="0.3"/>
+            </Border.Effect>
+            
+            <StackPanel VerticalAlignment="Center">
+                <!-- 标题 -->
+                <TextBlock Text="MapleLauncher" 
+                           FontSize="28" 
+                           FontWeight="Bold" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,30"
+                           Foreground="#2C5F87"/>
+
+                <!-- 登录面板 -->
+                <StackPanel Name="LoginPanel" Visibility="Visible">
+                    <!-- 账号 -->
+                    <TextBlock Text="Username:" 
+                               Margin="0,0,0,8"
+                               FontSize="13"
+                               Foreground="#555555"
+                               FontWeight="SemiBold"/>
+                    <TextBox Name="TxtUsername" 
+                             Style="{StaticResource ModernTextBox}"/>
+
+                    <!-- 密码 -->
+                    <TextBlock Text="Password:" 
+                               Margin="0,18,0,8"
+                               FontSize="13"
+                               Foreground="#555555"
+                               FontWeight="SemiBold"/>
+                    <PasswordBox Name="TxtPassword" 
+                                 Style="{StaticResource ModernPasswordBox}"/>
+
+                    <!-- 记住我 -->
+                    <CheckBox Name="ChkRemember" 
+                              Content="Remember Me" 
+                              Margin="0,15,0,0"
+                              FontSize="13"
+                              Foreground="#555555"/>
+
+                    <!-- 启动按钮 -->
+                    <Button Name="BtnStart" 
+                            Content="Launch Game" 
+                            Margin="0,25,0,0" 
+                            Click="BtnStart_Click"
+                            Style="{StaticResource ModernButton}"/>
+
+                    <!-- 注册入口 -->
+                    <Button Name="BtnShowRegister" 
+                            Content="Register" 
+                            Margin="0,12,0,0" 
+                            Height="38"
+                            FontSize="14"
+                            Click="BtnShowRegister_Click"
+                            Style="{StaticResource ModernButton}"/>
+                </StackPanel>
+
+                <!-- 注册面板 -->
+                <StackPanel Name="RegisterPanel" Visibility="Collapsed">
+                    <!-- 标题 -->
+                    <TextBlock Text="Create Account" 
+                               FontSize="20" 
+                               FontWeight="Bold" 
+                               HorizontalAlignment="Center" 
+                               Margin="0,0,0,20"
+                               Foreground="#2C5F87"/>
+                    <!-- 账号 -->
+                    <TextBlock Text="Username:" 
+                               Margin="0,0,0,8"
+                               FontSize="13"
+                               Foreground="#555555"
+                               FontWeight="SemiBold"/>
+                    <TextBox Name="TxtRegisterUsername" 
+                             Style="{StaticResource ModernTextBox}"/>
+
+                    <!-- 密码 -->
+                    <TextBlock Text="Password:" 
+                               Margin="0,18,0,8"
+                               FontSize="13"
+                               Foreground="#555555"
+                               FontWeight="SemiBold"/>
+                    <PasswordBox Name="TxtRegisterPassword" 
+                                 Style="{StaticResource ModernPasswordBox}"/>
+
+                    <!-- 确认密码 -->
+                    <TextBlock Text="Confirm Password:" 
+                               Margin="0,18,0,8"
+                               FontSize="13"
+                               Foreground="#555555"
+                               FontWeight="SemiBold"/>
+                    <PasswordBox Name="TxtRegisterConfirm" 
+                                 Style="{StaticResource ModernPasswordBox}"/>
+
+                    <!-- 邮箱 -->
+                    <TextBlock Text="Email:" 
+                               Margin="0,18,0,8"
+                               FontSize="13"
+                               Foreground="#555555"
+                               FontWeight="SemiBold"/>
+                    <TextBox Name="TxtRegisterEmail" 
+                             Style="{StaticResource ModernTextBox}"/>
+
+                    <!-- 注册按钮 -->
+                    <Button Name="BtnCreateAccount" 
+                            Content="Create Account" 
+                            Margin="0,25,0,0" 
+                            Click="BtnCreateAccount_Click"
+                            Style="{StaticResource ModernButton}"/>
+
+                    <!-- 返回登录 -->
+                    <Button Name="BtnBackToLogin" 
+                            Content="Back to Login" 
+                            Margin="0,12,0,0" 
+                            Height="38"
+                            FontSize="14"
+                            Click="BtnBackToLogin_Click"
+                            Style="{StaticResource ModernButton}"/>
+                </StackPanel>
+                
+                <!-- 状态文本 -->
+                <TextBlock Name="LblStatus" 
+                           Text="Ready" 
+                           Foreground="#777777" 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center"
+                           Margin="0,15,0,0"
+                           FontSize="12"
+                           LineHeight="20"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
